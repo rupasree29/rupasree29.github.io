@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vignan Attendance Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-area">
+            <div class="logo-circle">V</div>
+        </div>
+        <div class="title-area">
+            <h1>Vignan Foundation for Science, Technology and Research</h1>
+            <p>(Deemed to be University) - Attendance Portal</p>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <!-- Home View -->
+        <section id="view-home" class="view active">
+            <h2 class="view-title">Welcome. Please select your portal:</h2>
+            <div class="cards-container">
+                <div class="card login-card" onclick="app.showView('view-student-login')">
+                    <div class="card-icon">👨‍🎓</div>
+                    <h3>Student Login</h3>
+                    <p>Access your attendance and marks</p>
+                </div>
+                <div class="card login-card" onclick="app.showView('view-teacher-login')">
+                    <div class="card-icon">👩‍🏫</div>
+                    <h3>Teacher Login</h3>
+                    <p>Manage class attendance</p>
+                </div>
+                <div class="card login-card" onclick="app.showView('view-parent-login')">
+                    <div class="card-icon">👨‍👩‍👧</div>
+                    <h3>Parent Login</h3>
+                    <p>View your ward's progress</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Login View -->
+        <section id="view-student-login" class="view">
+            <button class="btn-back" onclick="app.showView('view-home')">← Back to Home</button>
+            <div class="login-form-container card">
+                <h2>Student Login</h2>
+                <div class="form-group">
+                    <label for="student-reg-input">Registration Number</label>
+                    <input type="text" id="student-reg-input" placeholder="e.g., 24FI040062">
+                </div>
+                <button class="btn-primary" onclick="app.loginStudent()">Login</button>
+                <p id="student-login-error" class="error-text"></p>
+            </div>
+        </section>
+
+        <!-- Student Dashboard View -->
+        <section id="view-student-dashboard" class="view">
+            <button class="btn-back" onclick="app.logout()">Logout</button>
+            <div class="dashboard-header card">
+                <h2>Student Profile</h2>
+                <div class="profile-details" id="student-profile-details">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+            <div class="dashboard-stats cards-container">
+                <div class="card stat-card">
+                    <h3>Attendance</h3>
+                    <div class="stat-value" id="student-att-val"></div>
+                </div>
+                <div class="card stat-card">
+                    <h3>Average Marks</h3>
+                    <div class="stat-value" id="student-avg-val"></div>
+                </div>
+            </div>
+            <div class="card marks-card">
+                <h3>Term Marks</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>T1</th>
+                            <th>T2</th>
+                            <th>T3</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-marks-body">
+                        <!-- Injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Teacher Login View -->
+        <section id="view-teacher-login" class="view">
+            <button class="btn-back" onclick="app.showView('view-home')">← Back to Home</button>
+            <div class="login-form-container card">
+                <h2>Teacher Login</h2>
+                <p>Select your ID to login:</p>
+                <div class="teacher-grid" id="teacher-id-grid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher Dashboard View -->
+        <section id="view-teacher-dashboard" class="view">
+            <button class="btn-back" onclick="app.logout()">Logout</button>
+            <div class="card">
+                <h2 id="teacher-welcome-msg">Teacher Dashboard</h2>
+                <div class="teacher-controls">
+                    <div class="form-group">
+                        <label>Year</label>
+                        <select id="t-year">
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Section</label>
+                        <select id="t-section">
+                            <!-- Injected A-V -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="t-subject" placeholder="e.g., Computer Networks">
+                    </div>
+                    <div class="form-group">
+                        <label>Period</label>
+                        <select id="t-period">
+                            <option value="1">Period 1</option>
+                            <option value="2">Period 2</option>
+                            <option value="3">Period 3</option>
+                            <option value="4">Period 4</option>
+                            <option value="5">Period 5</option>
+                            <option value="6">Period 6</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="app.loadAttendanceSheet()">Load Sheet</button>
+                </div>
+            </div>
+
+            <div id="attendance-sheet-container" class="card hidden">
+                <h3>Attendance Sheet</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Present</th>
+                                <th>Reg Number</th>
+                                <th>Student Name</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-sheet-body">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="actions-row">
+                    <button class="btn-success" onclick="app.showSubmitPopup()">Submit Attendance</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Login View -->
+        <section id="view-parent-login" class="view">
+            <button class="btn-back" onclick="app.showView('view-home')">← Back to Home</button>
+            <div class="login-form-container card">
+                <h2>Parent Login</h2>
+                <div class="form-group">
+                    <label for="parent-reg-input">Student Registration Number</label>
+                    <input type="text" id="parent-reg-input" placeholder="e.g., 24FI040062">
+                </div>
+                <button class="btn-primary" onclick="app.loginParent()">View Ward Details</button>
+                <p id="parent-login-error" class="error-text"></p>
+            </div>
+        </section>
+
+        <!-- Parent Dashboard View (Reuses Student Dashboard design but read-only note) -->
+        <section id="view-parent-dashboard" class="view">
+            <button class="btn-back" onclick="app.logout()">Logout</button>
+            <div class="dashboard-header card">
+                <h2>Ward Profile (Read-Only)</h2>
+                <div class="profile-details" id="parent-profile-details">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+            <div class="dashboard-stats cards-container">
+                <div class="card stat-card">
+                    <h3>Attendance</h3>
+                    <div class="stat-value" id="parent-att-val"></div>
+                </div>
+                <div class="card stat-card">
+                    <h3>Average Marks</h3>
+                    <div class="stat-value" id="parent-avg-val"></div>
+                </div>
+            </div>
+            <div class="card marks-card">
+                <h3>Term Marks</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>T1</th>
+                            <th>T2</th>
+                            <th>T3</th>
+                        </tr>
+                    </thead>
+                    <tbody id="parent-marks-body">
+                        <!-- Injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <h3 id="modal-title">Confirmation</h3>
+            <p id="modal-message">Do you want to Submit / Exit / Logout?</p>
+            <div class="modal-actions">
+                <button class="btn-success" onclick="app.handleModalAction('submit')">Submit</button>
+                <button class="btn-secondary" onclick="app.handleModalAction('exit')">Exit Sheet</button>
+                <button class="btn-danger" onclick="app.handleModalAction('logout')">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Initializing Database... (This may take a moment on first load)</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
